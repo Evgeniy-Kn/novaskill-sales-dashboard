@@ -29,7 +29,7 @@ b,strong{color:var(--ink)}
 /* nav */
 nav{position:sticky;top:0;z-index:5;background:rgba(11,20,51,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px;align-items:center;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
-nav .brand{font-weight:800;margin-right:auto;padding-right:16px;white-space:nowrap}
+nav .brand{flex:none;font-weight:800;margin-right:auto;padding-right:16px;white-space:nowrap}
 nav a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px}
 nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--card)}
 
@@ -118,7 +118,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
 .gauge .fill{height:100%;border-radius:9px;transition:width .3s,background .3s}
 .gauge .mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);left:calc(100%/1.5)}
 .gl{position:relative;height:18px;font-size:13px;color:var(--mute)}
-.gl span{position:absolute;transform:translateX(-50%)}
+.gl span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .status{display:flex;gap:12px;align-items:center;margin-top:18px;padding:14px 16px;border-radius:12px;border:1px solid}
 .status svg{flex:none;width:28px;height:28px}
 .status b{display:block;font-size:18px}
@@ -197,7 +197,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:13px;border-top:1p
  <div class="people" aria-label="Сравнение численности">
   <h3>Тот же размер команды — другая работа</h3>
   <div id="people"></div>
-  <p class="small" style="margin-top:12px">48 ч полезной работы в день ÷ 7 полезных часов за смену = 6,9 → 7 человек в смене.</p>
+  <p class="small" style="margin-top:12px">48 ч полезной работы в день ÷ 7 полезных часов за смену = 6,9 → 7 человек в смене. Расчётная потребность при 6 сменах в неделю: 7 × 7 ÷ 6 = 8,2 → 9 человек; при графике 5/2: 7 × 7 ÷ 5 = 9,8 → 10.</p>
  </div>
 </div></section>
 
@@ -304,7 +304,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:13px;border-top:1p
  </div>
 </div></section>
 
-<footer><div class="wrap">Данные условные: CRM, телефония и платформа курса, июнь–август 2026. Расчёт: 48 ч полезной работы в день, 7 полезных часов за смену, отдел работает без выходных. При графике 6 смен в неделю базовый штат был бы 7 × 7 ÷ 6 = 8,2 → 9 человек.</div></footer>
+<footer><div class="wrap">Данные условные: CRM, телефония и платформа курса, июнь–август 2026. Расчёт: 48 ч полезной работы в день, 7 полезных часов за смену, отдел работает без выходных. Сотрудник — 6 смен в неделю: расчётная потребность 9 человек; базовый штат выбран под 5/2 — 10, с резервом 20 % — 12.</div></footer>
 
 <dialog id="dlg" aria-labelledby="dlgt">
  <div class="dlg">
