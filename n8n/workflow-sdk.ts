@@ -1,7 +1,7 @@
 import { workflow, node, trigger, sticky, ifElse, switchCase, expr } from '@n8n/workflow-sdk';
 
 const tgCred = { telegramApi: { id: 'wy5gOXxMcQuelE9P', name: 'iloyou bot' } };
-const gsCred = { googleSheetsOAuth2Api: { id: 'HE95jti0sp5kAJJi', name: 'Google Sheets account' } };
+const gsCred = { googleApi: { id: 'JqFFPoDK0MWRQ0ih', name: 'Google Service Account Duke' } };
 const docRef = { __rl: true, mode: 'id', value: '1ph_1a3mkD_XqzfEo0jKUPibgWWjv4GO3DZXJbhlqg88' };
 const sheetRef = { __rl: true, mode: 'name', value: 'Задача 2' };
 const chatIdExpr = expr("{{ $('Разобрать сообщение').first().json.chatId }}");
@@ -122,7 +122,7 @@ const readSheet = node({
     onError: 'continueErrorOutput',
     retryOnFail: true, maxTries: 3, waitBetweenTries: 2000,
     parameters: {
-      resource: 'sheet', operation: 'read', authentication: 'oAuth2',
+      resource: 'sheet', operation: 'read', authentication: 'serviceAccount',
       documentId: docRef, sheetName: sheetRef,
       options: { outputFormatting: { values: { general: 'FORMATTED_VALUE', date: 'FORMATTED_STRING' } } }
     },
@@ -179,7 +179,7 @@ const appendRow = node({
     onError: 'continueErrorOutput',
     retryOnFail: true, maxTries: 3, waitBetweenTries: 2000,
     parameters: {
-      resource: 'sheet', operation: 'append', authentication: 'oAuth2',
+      resource: 'sheet', operation: 'append', authentication: 'serviceAccount',
       documentId: docRef, sheetName: sheetRef,
       columns: {
         mappingMode: 'defineBelow',
