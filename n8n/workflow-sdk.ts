@@ -127,7 +127,7 @@ const readSheet = node({
       options: { outputFormatting: { values: { general: 'FORMATTED_VALUE', date: 'FORMATTED_STRING' } } }
     },
     credentials: gsCred,
-    output: [{ 'Дата': '16.12.2026 18:00', 'Email': 'old@example.com', 'Telegram': '@ivan', 'Имя': 'Иван', 'User ID': '111' }]
+    output: [{ 'Дата': '16.12.2026 18:00', 'Email': 'old@example.com', 'Telegram': '@ivan', 'Имя': 'Иван' }]
   }
 });
 
@@ -186,16 +186,14 @@ const appendRow = node({
         value: {
           'Дата': expr("{{ $now.setZone('Europe/Moscow').toFormat('dd.MM.yyyy HH:mm') }}"),
           'Email': expr('{{ $json.email }}'),
-          'Telegram': expr('{{ $json.username }}'),
-          'Имя': expr('{{ $json.name }}'),
-          'User ID': expr('{{ $json.userId }}')
+          'Telegram': expr("{{ $json.username || '—' }}"),
+          'Имя': expr('{{ $json.name }}')
         },
         schema: [
           { id: 'Дата', displayName: 'Дата', required: false, defaultMatch: false, display: true, type: 'string', canBeUsedToMatch: true },
           { id: 'Email', displayName: 'Email', required: false, defaultMatch: false, display: true, type: 'string', canBeUsedToMatch: true },
           { id: 'Telegram', displayName: 'Telegram', required: false, defaultMatch: false, display: true, type: 'string', canBeUsedToMatch: true },
-          { id: 'Имя', displayName: 'Имя', required: false, defaultMatch: false, display: true, type: 'string', canBeUsedToMatch: true },
-          { id: 'User ID', displayName: 'User ID', required: false, defaultMatch: false, display: true, type: 'string', canBeUsedToMatch: true }
+          { id: 'Имя', displayName: 'Имя', required: false, defaultMatch: false, display: true, type: 'string', canBeUsedToMatch: true }
         ]
       },
       options: { cellFormat: 'RAW' }
@@ -251,7 +249,7 @@ const replyError = node({
   }
 });
 
-const note = sticky('## Бот @iloyou → лист «Задача 2»\nИщет email в тексте или подписи, приводит к нижнему регистру, проверяет дубли по колонке Email и отвечает в чат. Колонки листа: Дата | Email | Telegram | Имя | User ID.', [parseMsg, routeType], { color: 4 });
+const note = sticky('## Бот @iloyou2026xyzbot → лист «Задача 2»\nИщет email в тексте или подписи, приводит к нижнему регистру, проверяет дубли по колонке Email и отвечает в чат. Колонки листа: Дата | Email | Telegram | Имя. Нет username — в Telegram пишется «—».', [parseMsg, routeType], { color: 4 });
 
 export default workflow('iloyou-email-bot', 'Тестовое · Бот email → Google Sheets')
   .add(tgTrigger)
