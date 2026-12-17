@@ -28,8 +28,11 @@ b,strong{color:var(--ink)}
 
 /* nav */
 nav{position:sticky;top:0;z-index:5;background:rgba(11,20,51,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:4px;align-items:center;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
-nav .brand{flex:none;font-weight:800;margin-right:auto;padding-right:16px;white-space:nowrap}
+nav .wrap{display:flex;gap:4px;align-items:center;padding:8px max(5vw,16px)}
+nav .brand{flex:none;font-weight:800;margin-right:auto;padding:8px 16px 8px 0;white-space:nowrap;color:var(--ink)}
+nav .brand:hover,nav .brand:focus-visible{background:none;color:var(--accent,var(--ink))}
+nav .links{display:flex;gap:4px}
+.burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);cursor:pointer}
 nav a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px}
 nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--card)}
 
@@ -145,6 +148,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:point
 /* dialog */
 dialog{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(3,8,25,.75)}
+dialog{overscroll-behavior:contain}
+html:has(dialog[open]){overflow:hidden}
 .dlg{padding:clamp(20px,4vw,36px)}
 .dlg header{display:flex;justify-content:space-between;gap:16px;align-items:start;margin-bottom:18px}
 .x{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font-size:22px;cursor:pointer}
@@ -163,6 +168,12 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:13px;border-top:1p
  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
  .steps{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:640px){
+ .burger{display:flex}
+ nav .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:8px max(5vw,16px) 12px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 16px 32px rgba(3,8,25,.6)}
+ nav.open .links{display:flex}
+ nav .links a{padding:12px 10px;font-size:16px}
+}
 @media(max-width:520px){
  .figs{gap:8px}.fig span{font-size:13px}
  .st{grid-template-columns:minmax(0,1fr);gap:4px}
@@ -177,8 +188,9 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:13px;border-top:1p
 <body>
 
 <nav aria-label="Разделы"><div class="wrap">
- <span class="brand">NovaSkill · продажи</span>
- <a href="#flow">Поток</a><a href="#speed">Скорость</a><a href="#funnel">Воронка</a><a href="#team">Штат</a><a href="#plan">Решение</a>
+ <a class="brand" href="#top">NovaSkill · продажи</a>
+ <button class="burger" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Меню"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+ <div class="links" id="navlinks"><a href="#flow">Поток</a><a href="#speed">Скорость</a><a href="#funnel">Воронка</a><a href="#team">Штат</a><a href="#plan">Решение</a></div>
 </div></nav>
 
 <!-- 1. Решение -->
@@ -461,6 +473,14 @@ function render() {
   ].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
 }
 render();
+
+// --- меню на мобильном: бургер, закрытие по ссылке, клику мимо и Esc ---
+const nav = $('nav'), burger = $('.burger');
+const setMenu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('click', e => { if (!nav.contains(e.target)) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
 // --- модалка ---
 const dlg = $('#dlg');
