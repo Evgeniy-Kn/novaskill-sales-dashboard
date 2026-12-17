@@ -1,6 +1,6 @@
-import { workflow, node, trigger, sticky, newCredential, ifElse, switchCase, expr } from '@n8n/workflow-sdk';
+import { workflow, node, trigger, sticky, ifElse, switchCase, expr } from '@n8n/workflow-sdk';
 
-const tgCred = { telegramApi: newCredential('iloyou bot') };
+const tgCred = { telegramApi: { id: 'wy5gOXxMcQuelE9P', name: 'iloyou bot' } };
 const gsCred = { googleSheetsOAuth2Api: { id: 'HE95jti0sp5kAJJi', name: 'Google Sheets account' } };
 const docRef = { __rl: true, mode: 'id', value: '1ph_1a3mkD_XqzfEo0jKUPibgWWjv4GO3DZXJbhlqg88' };
 const sheetRef = { __rl: true, mode: 'name', value: 'Задача 2' };
@@ -56,10 +56,10 @@ const routeType = switchCase({
     parameters: {
       rules: {
         values: [
-          { outputKey: 'start', conditions: { options: typeRule, conditions: [{ leftValue: expr('{{ $json.type }}'), operator: { type: 'string', operation: 'equals' }, rightValue: 'start' }], combinator: 'and' } },
-          { outputKey: 'not_text', conditions: { options: typeRule, conditions: [{ leftValue: expr('{{ $json.type }}'), operator: { type: 'string', operation: 'equals' }, rightValue: 'not_text' }], combinator: 'and' } },
-          { outputKey: 'no_email', conditions: { options: typeRule, conditions: [{ leftValue: expr('{{ $json.type }}'), operator: { type: 'string', operation: 'equals' }, rightValue: 'no_email' }], combinator: 'and' } },
-          { outputKey: 'email', conditions: { options: typeRule, conditions: [{ leftValue: expr('{{ $json.type }}'), operator: { type: 'string', operation: 'equals' }, rightValue: 'email' }], combinator: 'and' } }
+          { renameOutput: true, outputKey: '/start или /help', conditions: { options: typeRule, conditions: [{ leftValue: expr('{{ $json.type }}'), operator: { type: 'string', operation: 'equals' }, rightValue: 'start' }], combinator: 'and' } },
+          { renameOutput: true, outputKey: 'Не текст', conditions: { options: typeRule, conditions: [{ leftValue: expr('{{ $json.type }}'), operator: { type: 'string', operation: 'equals' }, rightValue: 'not_text' }], combinator: 'and' } },
+          { renameOutput: true, outputKey: 'Текст без email', conditions: { options: typeRule, conditions: [{ leftValue: expr('{{ $json.type }}'), operator: { type: 'string', operation: 'equals' }, rightValue: 'no_email' }], combinator: 'and' } },
+          { renameOutput: true, outputKey: 'Есть email', conditions: { options: typeRule, conditions: [{ leftValue: expr('{{ $json.type }}'), operator: { type: 'string', operation: 'equals' }, rightValue: 'email' }], combinator: 'and' } }
         ]
       }
     },
@@ -120,6 +120,7 @@ const readSheet = node({
     executeOnce: true,
     alwaysOutputData: true,
     onError: 'continueErrorOutput',
+    retryOnFail: true, maxTries: 3, waitBetweenTries: 2000,
     parameters: {
       resource: 'sheet', operation: 'read', authentication: 'oAuth2',
       documentId: docRef, sheetName: sheetRef,
@@ -176,6 +177,7 @@ const appendRow = node({
   config: {
     name: 'Добавить строку',
     onError: 'continueErrorOutput',
+    retryOnFail: true, maxTries: 3, waitBetweenTries: 2000,
     parameters: {
       resource: 'sheet', operation: 'append', authentication: 'oAuth2',
       documentId: docRef, sheetName: sheetRef,
